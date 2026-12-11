@@ -1,1 +1,77 @@
-@@PLACEHOLDER@@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<title>Racha dos Amigos do Luizao</title>
+<meta name="theme-color" content="#0F2D25">
+<link rel="icon" type="image/png" href="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/icone192.png">
+<link rel="apple-touch-icon" href="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/icone192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Racha FC">
+<link rel="stylesheet" href="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/style10.css">
+<script>
+/* AUTO-CONSERTO — se o app nao ligar, limpa o cache e recarrega */
+(function(){
+  var VER = '20261211t';
+  function tentar(forca){
+    try{
+      if (typeof window.carregar === 'function' && document.getElementById('app').innerHTML.length > 50) return;
+    }catch(e){}
+    var ja = sessionStorage.getItem('racha_fix');
+    if (ja === VER) return;
+    sessionStorage.setItem('racha_fix', VER);
+    try{
+      if (window.caches && caches.keys) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+        navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    }catch(e){}
+    var u = location.pathname + '?fix=' + VER + '&t=' + Date.now();
+    if (forca) location.replace(u); else location.href = u;
+  }
+  window.addEventListener('load', function(){ setTimeout(function(){ tentar(false); }, 2500); });
+  document.addEventListener('DOMContentLoaded', function(){
+    var t = document.getElementById('hTitle');
+    if (t) t.addEventListener('dblclick', function(){ sessionStorage.removeItem('racha_fix'); tentar(true); });
+  });
+})();
+</script>
+</head>
+<body>
+<header>
+<h1 id="hTitle">Racha dos Amigos do Luizao</h1>
+<div class="sub" id="hSub">carregando...</div>
+<span class="npill ligando" id="nuvemPill">&bull; ligando</span>
+</header>
+<main id="app"></main>
+<nav>
+<button data-t="presenca" class="on"><span class="ic">&#9989;</span>Presenca</button>
+<button data-t="jogos"><span class="ic">&#9917;</span>Jogos</button>
+<button data-t="times"><span class="ic">&#127942;</span>Times</button>
+<button data-t="financeiro"><span class="ic">&#128176;</span>Caixa</button>
+<button data-t="elenco"><span class="ic">&#128101;</span>Elenco</button>
+<button data-t="config"><span class="ic">&#9881;</span>Ajustes</button>
+</nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js?v=20261211t').catch(function () {});
+  });
+}
+</script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t1.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t2.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t3.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t4.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t5.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t6.js?v=20261211t"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/t7.js?v=20261211t"></script>
+</body>
+</html>
