@@ -17,28 +17,63 @@
 <meta name="apple-mobile-web-app-title" content="Racha FC">
 <link rel="stylesheet" href="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/style10.css">
 <script>
-/* AUTO-CONSERTO - se o app nao ligar, limpa o cache e recarrega */
+/* ============================================================
+   ATUALIZACAO AUTOMATICA
+   1. o aparelho confere no servidor qual e a versao boa (versao.js)
+   2. se for diferente da que carregou, limpa o cache e recarrega
+   3. ao voltar para o app e de 10 em 10 minutos, confere de novo
+   Nunca entra em laco: guarda a versao tentada nesta sessao.
+   ============================================================ */
 (function(){
-  var VER = '20261212d';
-  function tentar(forca){
-    try{
-      if (typeof window.carregar === 'function' && document.getElementById('app').innerHTML.length > 50) return;
-    }catch(e){}
-    var ja = sessionStorage.getItem('racha_fix');
-    if (ja === VER) return;
-    sessionStorage.setItem('racha_fix', VER);
+  var BASE = 'https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/';
+  var VER_CARREGADA = '20261212e';
+  var CHAVE_SESSAO = 'racha_ver_ok';
+
+  function limparCache(){
     try{
       if (window.caches && caches.keys) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+    }catch(e){}
+    try{
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
         navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
     }catch(e){}
-    var u = location.pathname + '?fix=' + VER + '&t=' + Date.now();
-    if (forca) location.replace(u); else location.href = u;
   }
-  window.addEventListener('load', function(){ setTimeout(function(){ tentar(false); }, 2500); });
-  document.addEventListener('DOMContentLoaded', function(){
-    var t = document.getElementById('hTitle');
-    if (t) t.addEventListener('dblclick', function(){ sessionStorage.removeItem('racha_fix'); tentar(true); });
+
+  function confere(){
+    fetch(BASE + 'versao.js?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(txt){
+        if(!txt) return;
+        var m = /"([^"]+)"/.exec(txt);
+        if(!m) return;
+        var nova = m[1];
+        if(nova === VER_CARREGADA) return;
+        var ja = sessionStorage.getItem(CHAVE_SESSAO);
+        if(ja === nova) return;
+        sessionStorage.setItem(CHAVE_SESSAO, nova);
+        limparCache();
+        location.replace(location.pathname + '?v=' + nova + '&t=' + Date.now());
+      })
+      .catch(function(){ /* sem internet: segue com o que tem */ });
+  }
+
+  window.addEventListener('load', confere);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) confere();
+  });
+  setInterval(function(){ if(!document.hidden) confere(); }, 10 * 60 * 1000);
+
+  /* se o app nao montar em 3 s, e cache velho: limpa e recarrega uma vez */
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var app = document.getElementById('app');
+      if(!app || app.innerHTML.length > 50) return;
+      var ja = sessionStorage.getItem(CHAVE_SESSAO);
+      if(ja === 'fix-' + VER_CARREGADA) return;
+      sessionStorage.setItem(CHAVE_SESSAO, 'fix-' + VER_CARREGADA);
+      limparCache();
+      location.replace(location.pathname + '?fix=' + VER_CARREGADA + '&t=' + Date.now());
+    }, 3000);
   });
 })();
 </script>
@@ -62,15 +97,15 @@
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?v=20261212d').catch(function () {});
+    navigator.serviceWorker.register('sw.js?v=20261212e').catch(function () {});
   });
 }
 </script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c31.js?v=20261212d"></script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c32.js?v=20261212d"></script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c33.js?v=20261212d"></script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c34.js?v=20261212d"></script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c35.js?v=20261212d"></script>
-<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c36.js?v=20261212d"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c31.js?v=20261212e"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c32.js?v=20261212e"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c33.js?v=20261212e"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c34.js?v=20261212e"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c35.js?v=20261212e"></script>
+<script src="https://hqnwghhpfmoddrtkqjwq.supabase.co/storage/v1/object/public/racha/c36.js?v=20261212e"></script>
 </body>
 </html>
